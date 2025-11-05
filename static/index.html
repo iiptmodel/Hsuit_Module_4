@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediPhi-MedCode Assistant</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <i class="fas fa-stethoscope header-icon"></i>
+                <h1>MediPhi-MedCode Assistant</h1>
+                <p>Medical Coding & Documentation Support</p>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h2><i class="fas fa-comments"></i> Medical Consultation</h2>
+                    <button id="clearBtn" class="clear-btn">
+                        <i class="fas fa-trash"></i> Clear History
+                    </button>
+                </div>
+
+                <div id="chatMessages" class="chat-messages">
+                    <div class="message bot-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-text">
+                                Hello! I'm your MediPhi-MedCode assistant. I can help you with medical coding, documentation, and clinical queries. How can I assist you today?
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <div class="input-group">
+                        <input type="text" id="messageInput" placeholder="Ask about ICD-10 codes, medical terminology, or clinical documentation..." class="message-input">
+                        <button id="sendBtn" class="send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="input-options">
+                        <button id="healthBtn" class="option-btn">
+                            <i class="fas fa-heartbeat"></i> Health Check
+                        </button>
+                        <button id="metricsBtn" class="option-btn">
+                            <i class="fas fa-chart-bar"></i> View Metrics
+                        </button>
+                        <button id="umlBtn" class="option-btn">
+                            <i class="fas fa-project-diagram"></i> UML Diagrams
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-info-circle"></i> System Status</h3>
+                    <div id="statusIndicator" class="status-indicator">
+                        <div class="status-dot" id="statusDot"></div>
+                        <span id="statusText">Checking...</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-clock"></i> Recent Activity</h3>
+                    <div id="activityLog" class="activity-log">
+                        <div class="activity-item">
+                            <i class="fas fa-circle-notch fa-spin"></i>
+                            Initializing system...
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-question-circle"></i> Quick Help</h3>
+                    <ul class="help-list">
+                        <li>Ask about ICD-10 codes</li>
+                        <li>Get help with medical terminology</li>
+                        <li>Clinical documentation support</li>
+                        <li>Medical billing queries</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

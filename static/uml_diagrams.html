@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UML Diagrams - Medical LLM System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            themeVariables: {
+                primaryColor: '#3498db',
+                primaryTextColor: '#fff',
+                primaryBorderColor: '#2980b9',
+                lineColor: '#34495e',
+                secondaryColor: '#ecf0f1',
+                tertiaryColor: '#e74c3c'
+            }
+        });
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --bg-color: #ecf0f1;
+            --text-color: #34495e;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .book-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .book-cover {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-hover);
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.8);
+            transform: translateX(-5px);
+        }
+
+        .back-button i {
+            font-size: 1.2em;
+        }
+
+        .book-cover h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .book-cover .subtitle {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .book-cover .author {
+            font-size: 1em;
+            opacity: 0.7;
+            font-style: italic;
+        }
+
+        .table-of-contents {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .table-of-contents h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .toc-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .toc-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #ecf0f1;
+            transition: all 0.3s ease;
+        }
+
+        .toc-list li:hover {
+            padding-left: 10px;
+            background: #f8f9fa;
+        }
+
+        .toc-list a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toc-list a:hover {
+            color: var(--accent-color);
+        }
+
+        .chapter {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .chapter:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .chapter-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .chapter-icon {
+            font-size: 2.5em;
+        }
+
+        .chapter-title h2 {
+            color: var(--primary-color);
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .chapter-type {
+            display: inline-block;
+            padding: 5px 15px;
+            background: var(--secondary-color);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .chapter-type.structural {
+            background: #27ae60;
+        }
+
+        .chapter-type.behavioral {
+            background: #e67e22;
+        }
+
+        .chapter-type.procedural {
+            background: #9b59b6;
+        }
+
+        .chapter-section {
+            margin: 20px 0;
+        }
+
+        .chapter-section h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .chapter-section p {
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+
+        .chapter-section ul {
+            padding-left: 25px;
+            margin: 15px 0;
+        }
+
+        .chapter-section li {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .diagram-placeholder {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border: 2px dashed var(--secondary-color);
+            border-radius: 10px;
+            padding: 100px 40px;
+            text-align: center;
+            margin: 30px 0;
+            transition: all 0.3s ease;
+        }
+
+        .diagram-placeholder:hover {
+            background: linear-gradient(135deg, #e0e7ef 0%, #b8c6db 100%);
+            border-style: solid;
+        }
+
+        .diagram-placeholder p {
+            color: var(--text-color);
+            font-size: 1.1em;
+            font-style: italic;
+        }
+
+        .diagram-container {
+            background: white;
+            border: 2px solid var(--secondary-color);
+            border-radius: 10px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+        }
+
+        .diagram-container .mermaid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 300px;
+        }
+
+        .diagram-title {
+            text-align: center;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        .highlight-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .highlight-box strong {
+            color: #856404;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--secondary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            font-size: 1.5em;
+        }
+
+        .back-to-top:hover {
+            background: var(--accent-color);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .footer {
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .book-cover h1 {
+                font-size: 2em;
+            }
+
+            .chapter {
+                padding: 20px;
+            }
+
+            .chapter-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        .code-example {
+            background: #f4f4f4;
+            border-left: 4px solid var(--secondary-color);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .relationship-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .relationship-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .relationship-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="book-container">
+        <!-- Book Cover -->
+        <div class="book-cover" id="top">
+            <a href="/" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                Back to Assistant
+            </a>
+            <h1>📚 UML Diagrams Handbook</h1>
+            <p class="subtitle">A Comprehensive Guide to System Design</p>
+            <p class="author">Medical LLM Review System Documentation</p>
+        </div>
+
+        <!-- Table of Contents -->
+        <div class="table-of-contents">
+            <h2>📑 Table of Contents</h2>
+            <ul class="toc-list">
+                <li><a href="#chapter1"><span>🧩</span> Chapter 1: Class Diagram</a></li>
+                <li><a href="#chapter2"><span>🧱</span> Chapter 2: Object Diagram</a></li>
+                <li><a href="#chapter3"><span>🎭</span> Chapter 3: Use Case Diagram</a></li>
+                <li><a href="#chapter4"><span>📩</span> Chapter 4: Sequence Diagram</a></li>
+                <li><a href="#chapter5"><span>🔄</span> Chapter 5: Activity Diagram</a></li>
+                <li><a href="#chapter6"><span>⚙️</span> Chapter 6: State Chart Diagram</a></li>
+                <li><a href="#chapter7"><span>💾</span> Chapter 7: Data Flow Diagram</a></li>
+                <li><a href="#chapter8"><span>🔁</span> Chapter 8: Control Flow Diagram</a></li>
+            </ul>
+        </div>
+
+        <!-- Chapter 1: Class Diagram -->
+        <div class="chapter" id="chapter1">
+            <div class="chapter-header">
+                <div class="chapter-icon">🧩</div>
+                <div class="chapter-title">
+                    <h2>Chapter 1: Class Diagram</h2>
+                    <span class="chapter-type structural">Structural Diagram</span>
+                </div>
+            </div>
+
+            <div class="chapter-section">
+                <h3>Purpose</h3>
+                <p>Represents the static structure of the system — its classes, attributes, operations, and relationships. Class diagrams serve as the blueprint of your object-oriented system.</p>
+            </div>
+
+            <div class="chapter-section">
+                <h3>What it Shows</h3>
+                <ul>
+                    <li><strong>Classes:</strong> Blueprints of objects containing attributes and methods</li>
+                    <li><strong>Attributes:</strong> Properties that describe the state of an object</li>
+                    <li><strong>Operations/Methods:</strong> Functions that define object behavior</li>
+                    <li><strong>Relationships:</strong> Connections between classes</li>
+                </ul>
+
+                <div class="relationship-grid">
+                    <div class="relationship-card">
+                        <h4>Association</h4>
+                        <p>General connection between classes</p>
+                    </div>
+                    <div class="relationship-card">
+                        <h4>Inheritance</h4>
+                        <p>IS-A relationship (generalization)</p>
+                    </div>
+                    <div class="relationship-card">
+                        <h4>Aggregation</h4>
+                        <p>HAS-A relationship (weak ownership)</p>
+                    </div>
+                    <div class="relationship-card">
+                        <h4>Composition</h4>
+                        <p>Strong ownership (lifecycle dependency)</p>
+                    </div>
+                </div>
+
+                <ul>
+                    <li><strong>Multiplicity:</strong> Defines cardinality (e.g., 1, 0..*, 1..n)</li>
+                </ul>
+            </div>
+
+            <div class="diagram-container">
+                <div class="diagram-title">📊 Medical LLM System - Class Diagram</div>
+                <div class="mermaid">
+classDiagram
+    class MedicalReviewSystem {
+        +String systemVersion
+        +Config configuration
+        +start()
+        +stop()
+        +processRequest()
+    }
+    
+    class APIHandler {
+        +Flask app
+        +RouteManager routes
+        +handleValidation()
+        +handleReview()
+        +returnResponse()
+    }
+    
+    class ValidationEngine {
+        +List~Validator~ validators
+        +RuleEngine rules
+        +validate(code, type)
+        +applyRules()
+        +calculateConfidence()
+    }
+    
+    class LLMEngine {
+        +String modelName
+        +Config config
+        +analyze(code, context)
+        +generateReport()
+        +calculateScore()
+    }
+    
+    class MedicalCode {
+        +String code
+        +String type
+        +String description
+        +Boolean isValid
+        +lookup()
+        +validate()
+    }
+    
+    class ICDCode {
+        +String version
+        +String category
+        +validateFormat()
+    }
+    
+    class CPTCode {
+        +String modifier
+        +validateCPT()
+    }
+    
+    class HCPCSCode {
+        +String level
+        +validateHCPCS()
+    }
+    
+    class Logger {
+        +String logLevel
+        +log(message)
+        +error(message)
+        +info(message)
+    }
+    
+    class MetricsCollector {
+        +Map metrics
+        +record(event)
+        +getMetrics()
+    }
+    
+    MedicalReviewSystem "1" --> "1" APIHandler : uses
+    MedicalReviewSystem "1" --> "1" ValidationEngine : contains
+    MedicalReviewSystem "1" --> "1" LLMEngine : contains
+    ValidationEngine "1" --> "*" MedicalCode : validates
+    MedicalCode <|-- ICDCode : inherits
+    MedicalCode <|-- CPTCode : inherits
+    MedicalCode <|-- HCPCSCode : inherits
+    APIHandler --> Logger : logs to
+    ValidationEngine --> Logger : logs to
+    APIHandler --> MetricsCollector : records metrics
+    
+    style MedicalReviewSystem fill:#e3f2fd,stroke:#1976d2,stroke-width:3px,color:#000
+    style APIHandler fill:#fff3e0,stroke:#f57c00,stroke-width:2px,color:#000
+    style ValidationEngine fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px,color:#000
+    style LLMEngine fill:#e8f5e9,stroke:#388e3c,stroke-width:2px,color:#000
+    style MedicalCode fill:#fce4ec,stroke:#c2185b,stroke-width:3px,color:#000
+    style ICDCode fill:#ffebee,stroke:#d32f2f,stroke-width:2px,color:#000
+    style CPTCode fill:#fff9c4,stroke:#f57f17,stroke-width:2px,color:#000
+    style HCPCSCode fill:#e0f2f1,stroke:#00796b,stroke-width:2px,color:#000
+    style Logger fill:#e1bee7,stroke:#8e24aa,stroke-width:2px,color:#000
+    style MetricsCollector fill:#c5cae9,stroke:#3949ab,stroke-width:2px,color:#000
+                </div>
+            </div>
+
+            <div class="chapter-section">
+                <h3>Usage in Medical LLM System</h3>
+                <p>Used to define the object-oriented structure of the system and serve as the foundation for coding and database design. In our medical system, this includes:</p>
+                <ul>
+                    <li>MedicalCode entities (ICD, CPT, HCPCS)</li>
+                    <li>Validation engines and validators</li>
+                    <li>API endpoints and request/response models</li>
+                    <li>Logger and metrics collectors</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <strong>💡 Best Practice:</strong> Keep classes focused on a single responsibility. Use inheritance wisely and favor composition over deep inheritance hierarchies.
+            </div>
+        </div>
+
+        <!-- Chapter 2: Object Diagram -->
+        <div class="chapter" id="chapter2">
+            <div class="chapter-header">
+                <div class="chapter-icon">🧱</div>
+                <div class="chapter-title">
+                    <h2>Chapter 2: Object Diagram</h2>
+                    <span class="chapter-type structural">Structural Diagram</span>
+                </div>
+            </div>
+
+            <div class="chapter-section">
+                <h3>Purpose</h3>
+                <p>Shows instances of classes (objects) at a specific point in time. While class diagrams show what CAN exist, object diagrams show what DOES exist at runtime.</p>
+            </div>
+
+            <div class="chapter-section">
+                <h3>What it Shows</h3>
+                <ul>
+                    <li><strong>Object Instances:</strong> Actual objects with specific names (e.g., patient1: Patient)</li>
+                    <li><strong>Attribute Values:</strong> Current state of object properties</li>
+                    <li><strong>Links:</strong> Actual relationships between object instances</li>
+                    <li><strong>Snapshot in Time:</strong> System state at a particular moment</li>
+                </ul>
+            </div>
+
+            <div class="diagram-container">
+                <div class="diagram-title">📊 Object Diagram - Medical Code Review Instance</div>
+                <div class="mermaid">
+graph TD
+    subgraph "Runtime Objects at T=12:30:45"
+        review1["review1: MedicalCodeReview<br/>-----------------<br/>code = 'J44.0'<br/>type = 'ICD-10'<br/>status = 'validated'<br/>confidence = 0.95<br/>timestamp = '2025-11-04'"]
+        
+        validator1["validator1: ValidationEngine<br/>-----------------<br/>isActive = true<br/>rulesLoaded = 150<br/>lastCheck = '12:30:44'"]
+        
+        icdCode1["icdCode1: ICDCode<br/>-----------------<br/>code = 'J44.0'<br/>description = 'COPD'<br/>version = 'ICD-10-CM'<br/>isValid = true"]
+        
+        llm1["llm1: LLMEngine<br/>-----------------<br/>modelName = 'gpt-4'<br/>temperature = 0.3<br/>status = 'ready'"]
+        
+        result1["result1: ValidationResult<br/>-----------------<br/>score = 0.95<br/>approved = true<br/>notes = 'Appropriate code'<br/>reviewedBy = 'AI'"]
+        
+        logger1["logger1: Logger<br/>-----------------<br/>level = 'INFO'<br/>entriesCount = 342"]
+    end
+    
+    review1 -.linked to.-> icdCode1
+    review1 -.validated by.-> validator1
+    validator1 -.uses.-> llm1
+    validator1 -.produced.-> result1
+    validator1 -.logs to.-> logger1
+
+    style review1 fill:#e3f2fd
+    style validator1 fill:#fff3e0
+    style icdCode1 fill:#f3e5f5
+    style llm1 fill:#e8f5e9
+    style result1 fill:#fce4ec
+    style logger1 fill:#fff9c4
+                </div>
+            </div>
+
+            <div class="chapter-section">
+                <h3>Usage in Medical LLM System</h3>
+                <p>Useful for understanding object relationships during runtime or in specific use case scenarios:</p>
+                <ul>
+                    <li>Showing a specific medical code validation request</li>
+                    <li>Illustrating a review workflow with actual patient data</li>
+                    <li>Debugging complex object interactions</li>
+                    <li>Testing scenarios with concrete examples</li>
+                </ul>
+            </div>
+
+            <div class="code-example">
+                review1: MedicalCodeReview<br>
+                &nbsp;&nbsp;code = "J44.0"<br>
+                &nbsp;&nbsp;type = "ICD-10"<br>
+                &nbsp;&nbsp;status = "validated"<br>
+                &nbsp;&nbsp;confidence = 0.95
+            </div>
+
+            <div class="highlight-box">
+                <strong>💡 Best Practice:</strong> Use object diagrams to communicate complex scenarios to stakeholders or to verify that your class design supports real-world use cases.
+            </div>
+        </div>
+
+        <!-- Chapter 3: Use Case Diagram -->
+        <div class="chapter" id="chapter3">
+            <div class="chapter-header">
+                <div class="chapter-icon">🎭</div>
+                <div class="chapter-title">
+                    <h2>Chapter 3: Use Case Diagram</h2>
+                    <span class="chapter-type behavioral">Behavioral Diagram</span>
+                </div>
+            </div>
+
+            <div class="chapter-section">
+                <h3>Purpose</h3>
+                <p>Depicts the functional requirements of the system — what the system does from the user's perspective. This is the bridge between stakeholders and technical teams.</p>
+            </div>
+
+            <div class="chapter-section">
+                <h3>What it Shows</h3>
+                <ul>
+                    <li><strong>Actors:</strong> External entities (users, systems) that interact with the system</li>
+                    <li><strong>Use Cases:</strong> System functionalities or services (shown as ovals)</li>
+                    <li><strong>Relationships:</strong> Connections between actors and use cases</li>
+                    <li><strong>System Boundary:</strong> What's inside vs. outside the system</li>
+                </ul>
+            </div>
+
+            <div class="diagram-container">
+                <div class="diagram-title">📊 Use Case Diagram - Medical LLM System</div>
+                <div class="mermaid">
+graph LR
+    subgraph "Medical LLM Review System"
+        UC1((Validate<br/>Medical Code))
+        UC2((Review Coding<br/>Accuracy))
+        UC3((Generate<br/>Compliance Report))
+        UC4((Monitor System<br/>Performance))
+        UC5((Configure<br/>Validation Rules))
+        UC6((Batch Process<br/>Records))
+        UC7((Export<br/>Metrics))
+        UC8((Manage<br/>Code Database))
+    end
+    
+    HP[👨‍⚕️ Healthcare<br/>Provider]
+    MC[👨‍💼 Medical<br/>Coder]
+    Admin[👨‍💼 System<br/>Administrator]
+    LLM[🤖 LLM<br/>Engine]
+    Monitor[📊 Monitoring<br/>System]
+    DB[(🗄️ Code<br/>Database)]
+    
+    HP --> UC1
+    HP --> UC2
+    MC --> UC1
+    MC --> UC2
+    MC --> UC6
+    MC --> UC3
+    Admin --> UC4
+    Admin --> UC5
+    Admin --> UC7
+    Admin --> UC8
+    
+    UC1 -.uses.-> LLM
+    UC2 -.uses.-> LLM
+    UC4 -.queries.-> Monitor
+    UC1 -.queries.-> DB
+    UC8 -.updates.-> DB
+    UC6 --> UC1
+    
+    style UC1 fill:#e3f2fd
+    style UC2 fill:#e3f2fd
+    style UC3 fill:#fff3e0
+    style UC4 fill:#f3e5f5
+    style UC5 fill:#e8f5e9
+    style UC6 fill:#fce4ec
+    style UC7 fill:#fff9c4
+    style UC8 fill:#e0f2f1
+                </div>
+            </div>
+
+            <div class="chapter-section">
+                <h3>Key Actors in Medical LLM System</h3>
+                <div class="relationship-grid">
+                    <div class="relationship-card">
+                        <h4>👨‍⚕️ Healthcare Provider</h4>
+                        <p>Submits medical codes for review</p>
+                    </div>
+                    <div class="relationship-card">
+                        <h4>🤖 LLM Engine</h4>
+                        <p>Processes and validates codes</p>
+                    </div>
+                    <div class="relationship-card">
+                        <h4>👨‍💼 Administrator</h4>
+                        <p>Manages system configuration</p>
+                    </div>
+                    <div class="relationship-card">
+                        <h4>📊 Monitoring System</h4>
+                        <p>Tracks metrics and performance</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chapter-section">
+                <h3>Usage During Development</h3>
+                <p>Used during requirement analysis to capture and communicate user needs and system scope:</p>
+                <ul>
+                    <li>Validate medical codes (ICD-10, CPT, HCPCS)</li>
+                    <li>Review coding accuracy and compliance</li>
+                    <li>Generate validation reports</li>
+                    <li>Monitor system performance</li>
+                    <li>Configure validation rules</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <strong>💡 Best Practice:</strong> Start every project with use case analysis. It ensures everyone understands WHAT the system should do before diving into HOW to build it.
+            </div>
+        </div>
+
+        <!-- Chapter 4: Sequence Diagram -->
+        <div class="chapter" id="chapter4">
+            <div class="chapter-header">
+                <div class="chapter-icon">📩</div>
+                <div class="chapter-title">
+                    <h2>Chapter 4: Sequence Diagram</h2>
+                    <span class="chapter-type behavioral">Behavioral Diagram</span>
+                </div>
+            </div>
+
+            <div class="chapter-section">
+                <h3>Purpose</h3>
+                <p>Illustrates object interactions over time — focusing on the sequence of messages exchanged. Shows the dynamic behavior of your system's components.</p>
+            </div>
+
+            <div class="chapter-section">
+                <h3>What it Shows</h3>
+                <ul>
+                    <li><strong>Lifelines:</strong> Vertical dashed lines representing objects or actors</li>
+                    <li><strong>Messages:</strong> Horizontal arrows showing method calls or communications</li>
+                    <li><strong>Activation Boxes:</strong> Rectangles indicating when an object is active</li>
+                    <li><strong>Timeline:</strong> Top-to-bottom flow showing temporal sequence</li>
+                    <li><strong>Return Messages:</strong> Dashed arrows showing responses</li>
+                </ul>
+            </div>
+
+            <div class="diagram-container">
+                <div class="diagram-title">📊 Sequence Diagram - Medical Code Validation Flow</div>
+                <div class="mermaid">
+sequenceDiagram
+    participant Client
+    participant API as API Handler
+    participant Val as Validator
+    participant DB as Code Database
+    participant LLM as LLM Engine
+    participant Logger
+    participant Metrics
+    
+    Client->>+API: POST /validate {code, type}
+    API->>Logger: Log request received
+    API->>+Val: validate_code(code, type)
+    
+    Val->>Val: Check format
+    alt Invalid Format
+        Val-->>API: Error: Invalid format
+        API-->>Client: 400 Bad Request
+    else Valid Format
+        Val->>+DB: lookup_code(code)
+        DB-->>-Val: code_details
+        
+        alt Code Not Found
+            Val-->>API: Error: Code not found
+            API-->>Client: 404 Not Found
+        else Code Found
+            Val->>+LLM: analyze(code, context)
+            LLM->>LLM: Process with AI model
+            LLM-->>-Val: analysis_result
+            
+            Val->>Val: Calculate confidence
+            Val->>Val: Apply business rules
+            
+            alt Low Confidence (< 0.5)
+                Val->>Val: Flag for review
+            else High Confidence (>= 0.5)
+                Val->>Val: Mark as validated
+            end
+            
+            Val->>Logger: Log validation result
+            Val->>Metrics: Record metrics
+            Val-->>-API: validation_response
+            API-->>-Client: 200 OK {result, confidence}
+        end
+    end
+    
+    Metrics-->>Client: (async) Update dashboard
+                </div>
+            </div>
+
+            <div class="chapter-section">
+                <h3>Example Flow: Medical Code Validation</h3>
+                <div class="code-example">
+                    Client → API: POST /validate<br>
+                    API → Validator: validate_code(code, type)<br>
+                    Validator → MedCode: lookup_code(code)<br>
+                    MedCode → Validator: code_details<br>
+                    Validator → LLMEngine: analyze(code, context)<br>
+                    LLMEngine → Validator: analysis_result<br>
+                    Validator → API: validation_response<br>
+                    API → Client: JSON response
+                </div>
+            </div>
+
+            <div class="chapter-section">
+                <h3>Usage in Medical LLM System</h3>
+                <p>Used to design and verify system behavior and ensure that the logic matches the class diagram:</p>
+                <ul>
+                    <li>API request/response flows</li>
+                    <li>Multi-step validation processes</li>
+                    <li>Error handling sequences</li>
+                    <li>Asynchronous processing workflows</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <strong>💡 Best Practice:</strong> Create sequence diagrams for complex workflows before coding. They help identify missing error handling and edge cases.
+            </div>
+        </div>
+
+        <!-- Chapter 5: Activity Diagram -->
+        <div class="chapter" id="chapter5">
+            <div class="chapter-header">
+                <div class="chapter-icon">🔄</div>
+                <div class="chapter-title">
+                    <h2>Chapter 5: Activity Diagram</h2>
+                    <span class="chapter-type behavioral">Behavioral Diagram</span>
+                </div>
+            </div>
+
+            <div class="chapter-section">
+                <h3>Purpose</h3>
+                <p>Models workflows or control flows of activities and actions in the system. Think of it as an advanced flowchart showing parallel processes and decision points.</p>
+            </div>
+
+            <div class="chapter-section">
+                <h3>What it Shows</h3>
+                <ul>
+                    <li><strong>Actions/Activities:</strong> Rounded rectangles representing tasks</li>
+                    <li><strong>Start/End Nodes:</strong> Filled circles marking beginning and end</li>
+                    <li><strong>Decision Nodes:</strong> Diamonds representing conditional branches</li>
+                    <li><strong>Fork/Join:</strong> Bars showing parallel execution and synchronization</li>
+                    <li><strong>Swim Lanes:</strong> Vertical sections showing responsibility areas</li>
+                </ul>
+            </div>
+
+            <div class="diagram-container">
+                <div class="diagram-title">📊 Activity Diagram - Medical Code Review Workflow</div>
+                <div class="mermaid">
+flowchart TD
+    Start([🎯 Start]) --> Receive[Receive Medical<br/>Code Submission]
+    Receive --> ValidateFormat{Format<br/>Valid?}
+    
+    ValidateFormat -->|No| ErrorFormat[Return Format Error]
+    ErrorFormat --> LogError[Log Error]
+    LogError --> End1([End])
+    
+    ValidateFormat -->|Yes| ExtractData[Extract Code<br/>and Type]
+    ExtractData --> LookupDB[Lookup Code<br/>in Database]
+    LookupDB --> CodeExists{Code<br/>Exists?}
+    
+    CodeExists -->|No| ErrorNotFound[Return Code<br/>Not Found]
+    ErrorNotFound --> LogError
+    
+    CodeExists -->|Yes| Fork1{{Fork}}
+    Fork1 --> LLMAnalysis[Run LLM<br/>Validation]
+    Fork1 --> RulesCheck[Apply Business<br/>Rules]
+    
+    LLMAnalysis --> LLMResult[Get AI Analysis]
+    RulesCheck --> RulesResult[Get Compliance<br/>Check]
+    
+    LLMResult --> Join1{{Join}}
+    RulesResult --> Join1
+    
+    Join1 --> CalcConfidence[Calculate Overall<br/>Confidence Score]
+    CalcConfidence --> CheckScore{Confidence<br/>Score?}
+    
+    CheckScore -->|< 0.5| Reject[Mark as<br/>Rejected]
+    CheckScore -->|0.5 - 0.8| Flag[Flag for<br/>Manual Review]
+    CheckScore -->|> 0.8| Approve[Mark as<br/>Validated]
+    
+    Reject --> GenerateReport[Generate<br/>Validation Report]
+    Flag --> GenerateReport
+    Approve --> GenerateReport
+    
+    GenerateReport --> Fork2{{Fork}}
+    Fork2 --> LogMetrics[Log Performance<br/>Metrics]
+    Fork2 --> UpdateDB[Update Review<br/>History]
+    
+    LogMetrics --> Join2{{Join}}
+    UpdateDB --> Join2
+    
+    Join2 --> ReturnResponse[Return Response<br/>to Client]
+    ReturnResponse --> End2([✅ End])
+    
+    style Start fill:#4CAF50,color:#fff
+    style End1 fill:#f44336,color:#fff
+    style End2 fill:#4CAF50,color:#fff
+    style ValidateFormat fill:#FF9800
+    style CodeExists fill:#FF9800
+    style CheckScore fill:#FF9800
+    style Approve fill:#4CAF50,color:#fff
+    style Flag fill:#FFC107
+    style Reject fill:#f44336,color:#fff
+                </div>
+            </div>
+
+            <div class="chapter-section">
+                <h3>Medical Code Review Process</h3>
+                <ol style="padding-left: 25px; margin: 15px 0;">
+                    <li>Receive medical code submission</li>
+                    <li>Validate format and structure</li>
+                    <li><strong>Decision:</strong> Is format valid?
+                        <ul>
+                            <li>No → Return error response</li>
+                            <li>Yes → Continue to validation</li>
+                        </ul>
+                    </li>
+                    <li>Lookup code in database</li>
+                    <li>Run LLM analysis (parallel process)</li>
+                    <li>Apply business rules validation (parallel process)</li>
+                    <li>Merge results</li>
+                    <li>Generate compliance report</li>
+                    <li>Log metrics</li>
+                    <li>Return response to client</li>
+                </ol>
+            </div>
+
+            <div class="chapter-section">
+                <h3>Usage in Development</h3>
+                <p>Useful for visualizing business processes, algorithms, or system procedures:</p>
+                <ul>
+                    <li>Document complex workflows</li>
+                    <li>Identify optimization opportunities</li>
+                    <li>Communicate process to non-technical stakeholders</li>
+                    <li>Design parallel processing strategies</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <strong>💡 Best Practice:</strong> Use swim lanes to clearly show which component or team is responsible for each activity. This prevents confusion in complex processes.
+            </div>
+        </div>
+
+        <!-- Chapter 6: State Chart Diagram -->
+        <div class="chapter" id="chapter6">
+            <div class="chapter-header">
+                <div class="chapter-icon">⚙️</div>
+                <div class="chapter-title">
+                    <h2>Chapter 6: State Chart (State Machine) Diagram</h2>
+                    <span class="chapter-type behavioral">Behavioral Diagram</span>
+                </div>
+            </div>
+
+            <div class="chapter-section">
+                <h3>Purpose</h3>
+                <p>Describes how an object changes its state in response to events. Perfect for modeling the lifecycle of entities that have distinct states.</p>
+            </div>
+
+            <div class="chapter-section">
+                <h3>What it Shows</h3>
+                <ul>
+                    <li><strong>States:</strong> Rounded rectangles showing conditions an object can be in</li>
+                    <li><strong>Transitions:</strong> Arrows showing how objects move between states</li>
+                    <li><strong>Events:</strong> Triggers that cause state transitions</li>
+                    <li><strong>Guards:</strong> Conditions that must be true for transitions</li>
+                    <li><strong>Actions:</strong> Operations performed during transitions</li>
+                </ul>
+            </div>
+
+            <div class="diagram-container">
+                <div class="diagram-title">📊 State Chart Diagram - Medical Review Request Lifecycle</div>
+                <div class="mermaid">
+stateDiagram-v2
+    [*] --> Submitted: Request Received
+    
+    Submitted --> Processing: Start Validation
+    
+    Processing --> Validated: Confidence > 0.8
+    Processing --> Flagged: 0.5 ≤ Confidence ≤ 0.8
+    Processing --> Rejected: Confidence < 0.5
+    Processing --> Error: System Exception
+    
+    Flagged --> ManualReview: Assign to Reviewer
+    
+    ManualReview --> Validated: Manual Approval
+    ManualReview --> Rejected: Manual Rejection
+    ManualReview --> Processing: Request Revalidation
+    
+    Validated --> ReportGeneration: Generate Compliance Report
+    Rejected --> ReportGeneration: Generate Error Report
+    
+    ReportGeneration --> Completed: Report Ready
+    
+    Error --> Retry: Retry Available
+    Error --> Failed: Max Retries Exceeded
+    
+    Retry --> Processing: Restart Validation
+    
+    Completed --> Archived: After 30 Days
+    Failed --> Archived: After Review
+    
+    Archived --> [*]: End of Lifecycle
+    
+    note right of Submitted
+        Initial state when
+        request arrives
+    end note
+    
+    note right of Processing
+        Active validation:
+        - Format check
+        - Database lookup
+        - LLM analysis
+        - Rules validation
+    end note
+    
+    note right of Flagged
+        Awaiting human
+        expert review
+    end note
+    
+    note right of Completed
+        Final successful
+        state with report
+    end note
+                </div>
+            </div>
+
+            <div class="chapter-section">
+                <h3>Medical Review States</h3>
+                <div class="relationship-grid">
+                    <div class="relationship-card">
+                        <h4>📝 Submitted</h4>
+                        <p>Initial state when request arrives</p>
+                    </div>
+                    <div class="relationship-card">
+                        <h4>🔄 Processing</h4>
+                        <p>Validation in progress</p>
+                    </div>
+                    <div class="relationship-card">
+                        <h4>✅ Validated</h4>
+                        <p>Successfully validated</p>
+                    </div>
+                    <div class="relationship-card">
+                        <h4>⚠️ Flagged</h4>
+                        <p>Requires manual review</p>
+                    </div>
+                    <div class="relationship-card">
+                        <h4>❌ Rejected</h4>
+                        <p>Validation failed</p>
+                    </div>
+                    <div class="relationship-card">
+                        <h4>✔️ Completed</h4>
+                        <p>Final state - archived</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chapter-section">
+                <h3>State Transitions</h3>
+                <div class="code-example">
+                    Submitted → Processing [on validation start]<br>
+                    Processing → Validated [confidence > 0.8]<br>
+                    Processing → Flagged [0.5 < confidence ≤ 0.8]<br>
+                    Processing → Rejected [confidence ≤ 0.5]<br>
+                    Flagged → Validated [on manual approval]<br>
+                    Flagged → Rejected [on manual rejection]<br>
+                    Validated → Completed [on report generation]<br>
+                    Rejected → Completed [on final disposition]
+                </div>
+            </div>
+
+            <div class="chapter-section">
+                <h3>Usage in Medical LLM System</h3>
+                <p>Used for modeling dynamic behavior of components:</p>
+                <ul>
+                    <li>Request lifecycle management</li>
+                    <li>Validation workflow states</li>
+                    <li>User session states</li>
+                    <li>Connection and retry logic</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <strong>💡 Best Practice:</strong> Define clear entry and exit actions for each state. This ensures proper initialization and cleanup, preventing resource leaks and inconsistent states.
+            </div>
+        </div>
+
+        <!-- Chapter 7: Data Flow Diagram -->
+        <div class="chapter" id="chapter7">
+            <div class="chapter-header">
+                <div class="chapter-icon">💾</div>
+                <div class="chapter-title">
+                    <h2>Chapter 7: Data Flow Diagram (DFD)</h2>
+                    <span class="chapter-type procedural">Procedural / System Analysis</span>
+                </div>
+            </div>
+
+            <div class="chapter-section">
+                <h3>Purpose</h3>
+                <p>Shows how data moves through the system — where it originates, how it is processed, and where it goes. DFDs are excellent for understanding data transformations.</p>
+                <p><em>Note: While not strictly UML, DFDs are essential for system analysis and design.</em></p>
+            </div>
+
+            <div class="chapter-section">
+                <h3>What it Shows</h3>
+                <ul>
+                    <li><strong>Processes:</strong> Circles or rounded rectangles (data transformations)</li>
+                    <li><strong>Data Stores:</strong> Open rectangles (databases, files)</li>
+                    <li><strong>Data Flows:</strong> Arrows showing data movement</li>
+                    <li><strong>External Entities:</strong> Rectangles (sources/sinks of data)</li>
+                    <li><strong>Levels:</strong> Context (Level 0), Level 1, Level 2... showing decomposition</li>
+                </ul>
+            </div>
+
+            <div class="diagram-container">
+                <div class="diagram-title">📊 Data Flow Diagram - Medical Code Validation System</div>
+                <div class="mermaid">
+flowchart LR
+    subgraph External["External Entities"]
+        Client[👤 Healthcare<br/>Provider]
+        Admin[👨‍💼 System<br/>Administrator]
+        ExtLLM[🤖 External<br/>LLM API]
+    end
+    
+    subgraph Processes["Data Processes"]
+        P1[1.0<br/>Receive &<br/>Parse Request]
+        P2[2.0<br/>Validate<br/>Format]
+        P3[3.0<br/>Lookup<br/>Code]
+        P4[4.0<br/>LLM<br/>Analysis]
+        P5[5.0<br/>Apply Business<br/>Rules]
+        P6[6.0<br/>Calculate<br/>Confidence]
+        P7[7.0<br/>Generate<br/>Report]
+        P8[8.0<br/>Store<br/>Results]
+    end
+    
+    subgraph DataStores["Data Stores"]
+        DS1[(D1<br/>Code<br/>Database)]
+        DS2[(D2<br/>Validation<br/>Rules)]
+        DS3[(D3<br/>Review<br/>History)]
+        DS4[(D4<br/>Metrics<br/>Store)]
+        DS5[(D5<br/>Config<br/>Store)]
+    end
+    
+    Client -->|Medical Code<br/>+ Context| P1
+    P1 -->|Parsed Data| P2
+    P2 -->|Valid Request| P3
+    P2 -.Invalid Data.-> Client
+    
+    P3 <-->|Query/Response| DS1
+    P3 -->|Code Details| P4
+    P3 -->|Code Info| P5
+    
+    P4 <-->|API Call| ExtLLM
+    P5 <-->|Rules Query| DS2
+    
+    P4 -->|AI Analysis| P6
+    P5 -->|Compliance Check| P6
+    
+    P6 -->|Validation Result| P7
+    P7 -->|Report Data| P8
+    
+    P8 -->|Store| DS3
+    P8 -->|Metrics| DS4
+    P7 -->|Final Report| Client
+    
+    Admin -->|Update Rules| DS2
+    Admin -->|Configure| DS5
+    Admin <-->|Query Metrics| DS4
+    
+    DS5 -.Config.-> P4
+    DS5 -.Config.-> P5
+    
+    style P1 fill:#e3f2fd
+    style P2 fill:#fff3e0
+    style P3 fill:#f3e5f5
+    style P4 fill:#e8f5e9
+    style P5 fill:#fce4ec
+    style P6 fill:#fff9c4
+    style P7 fill:#e0f2f1
+    style P8 fill:#f3e5f5
+                </div>
+            </div>
+
+            <div class="chapter-section">
+                <h3>Data Flow in Medical LLM System</h3>
+                <div class="relationship-grid">
+                    <div class="relationship-card">
+                        <h4>Input Data</h4>
+                        <p>Medical codes, patient context, provider info</p>
+                    </div>
+                    <div class="relationship-card">
+                        <h4>Processing</h4>
+                        <p>Format validation, code lookup, LLM analysis</p>
+                    </div>
+                    <div class="relationship-card">
+                        <h4>Data Stores</h4>
+                        <p>Code databases, validation rules, metrics DB</p>
+                    </div>
+                    <div class="relationship-card">
+                        <h4>Output Data</h4>
+                        <p>Validation results, confidence scores, reports</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chapter-section">
+                <h3>Example Flow</h3>
+                <ol style="padding-left: 25px; margin: 15px 0;">
+                    <li><strong>External Entity (Client)</strong> → Medical Code Request → <strong>Process 1 (API Handler)</strong></li>
+                    <li><strong>Process 1</strong> → Parsed Request → <strong>Process 2 (Validator)</strong></li>
+                    <li><strong>Process 2</strong> ↔ <strong>Data Store (Code Database)</strong> (read/write)</li>
+                    <li><strong>Process 2</strong> → Code Details → <strong>Process 3 (LLM Engine)</strong></li>
+                    <li><strong>Process 3</strong> → Analysis Result → <strong>Process 4 (Report Generator)</strong></li>
+                    <li><strong>Process 4</strong> → Validation Report → <strong>External Entity (Client)</strong></li>
+                    <li><strong>Process 4</strong> → Metrics → <strong>Data Store (Metrics DB)</strong></li>
+                </ol>
+            </div>
+
+            <div class="chapter-section">
+                <h3>Usage in Development</h3>
+                <p>Used in system analysis to understand and document data processing logic:</p>
+                <ul>
+                    <li>Identify data dependencies</li>
+                    <li>Optimize data flow paths</li>
+                    <li>Detect redundant data processing</li>
+                    <li>Plan database schemas</li>
+                    <li>Ensure data security and privacy compliance</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <strong>💡 Best Practice:</strong> Create multiple levels of DFD - start with a context diagram (Level 0) showing the entire system, then decompose into detailed levels. This helps manage complexity.
+            </div>
+        </div>
+
+        <!-- Chapter 8: Control Flow Diagram -->
+        <div class="chapter" id="chapter8">
+            <div class="chapter-header">
+                <div class="chapter-icon">🔁</div>
+                <div class="chapter-title">
+                    <h2>Chapter 8: Control Flow Diagram (CFD)</h2>
+                    <span class="chapter-type procedural">Procedural / System Design</span>
+                </div>
+            </div>
+
+            <div class="chapter-section">
+                <h3>Purpose</h3>
+                <p>Describes the order in which instructions, processes, or decisions are executed. CFDs are the programmer's roadmap for implementing complex logic.</p>
+            </div>
+
+            <div class="chapter-section">
+                <h3>What it Shows</h3>
+                <ul>
+                    <li><strong>Sequence:</strong> Order of execution (top to bottom)</li>
+                    <li><strong>Decisions:</strong> If-else conditions and branches</li>
+                    <li><strong>Loops:</strong> While, for, do-while iterations</li>
+                    <li><strong>Function Calls:</strong> Subroutine invocations</li>
+                    <li><strong>Exception Handling:</strong> Try-catch blocks</li>
+                </ul>
+            </div>
+
+            <div class="diagram-container">
+                <div class="diagram-title">📊 Control Flow Diagram - Code Validation Logic</div>
+                <div class="mermaid">
+flowchart TD
+    Start([START]) --> Input[Receive Request<br/>code, type, context]
+    Input --> ValidReq{Request<br/>Valid?}
+    
+    ValidReq -->|No| ReturnBadReq[Return 400<br/>Bad Request]
+    ReturnBadReq --> LogErr1[Log Error]
+    LogErr1 --> EndErr([END])
+    
+    ValidReq -->|Yes| Extract[Extract Code<br/>and Type]
+    Extract --> FormatCheck{Format<br/>Valid?}
+    
+    FormatCheck -->|No| ReturnFormat[Return<br/>Invalid Format]
+    ReturnFormat --> LogErr1
+    
+    FormatCheck -->|Yes| DBLookup[Lookup Code<br/>in Database]
+    DBLookup --> CodeFound{Code<br/>Exists?}
+    
+    CodeFound -->|No| Return404[Return 404<br/>Code Not Found]
+    Return404 --> LogErr1
+    
+    CodeFound -->|Yes| TryBlock[/TRY Block Start/]
+    TryBlock --> InitVars[Initialize:<br/>confidence = 0<br/>results = empty list]
+    
+    InitVars --> LoopStart{For Each<br/>Validation<br/>Rule}
+    
+    LoopStart -->|Has More Rules| ApplyRule[Apply Rule<br/>to Code]
+    ApplyRule --> RulePassed{Rule<br/>Passed?}
+    
+    RulePassed -->|No| CollectErr[Collect Error<br/>Message]
+    CollectErr --> LoopStart
+    
+    RulePassed -->|Yes| LoopStart
+    
+    LoopStart -->|No More Rules| AllPassed{All Rules<br/>Passed?}
+    
+    AllPassed -->|No| ReturnFail[Return<br/>Validation Failed]
+    ReturnFail --> LogFail[Log Failure<br/>Metrics]
+    LogFail --> EndErr
+    
+    AllPassed -->|Yes| CallLLM[Call LLM Engine<br/>analyze code, context]
+    CallLLM --> CalcConf[Calculate<br/>Confidence Score]
+    
+    CalcConf --> CheckConf{Confidence<br/>Level?}
+    
+    CheckConf -->|< 0.5| SetRejected[Set Status:<br/>REJECTED]
+    CheckConf -->|0.5 - 0.8| SetFlagged[Set Status:<br/>FLAGGED]
+    CheckConf -->|> 0.8| SetValidated[Set Status:<br/>VALIDATED]
+    
+    SetRejected --> GenReport[Generate<br/>Validation Report]
+    SetFlagged --> GenReport
+    SetValidated --> GenReport
+    
+    GenReport --> CatchBlock[/CATCH Block/]
+    
+    CatchBlock -->|Exception| LogException[Log Exception<br/>Details]
+    LogException --> ReturnError[Return 500<br/>Internal Error]
+    ReturnError --> EndErr
+    
+    CatchBlock -->|No Exception| LogMetrics[Log Success<br/>Metrics]
+    LogMetrics --> ReturnSuccess[Return 200<br/>Success + Report]
+    ReturnSuccess --> EndSuccess([✅ END])
+    
+    style Start fill:#4CAF50,color:#fff
+    style EndSuccess fill:#4CAF50,color:#fff
+    style EndErr fill:#f44336,color:#fff
+    style ValidReq fill:#FF9800
+    style FormatCheck fill:#FF9800
+    style CodeFound fill:#FF9800
+    style RulePassed fill:#FF9800
+    style AllPassed fill:#FF9800
+    style CheckConf fill:#FF9800
+    style TryBlock fill:#2196F3,color:#fff
+    style CatchBlock fill:#2196F3,color:#fff
+    style SetValidated fill:#4CAF50,color:#fff
+    style SetFlagged fill:#FFC107
+    style SetRejected fill:#f44336,color:#fff
+                </div>
+            </div>
+
+            <div class="chapter-section">
+                <h3>Code Validation Control Flow</h3>
+                <div class="code-example">
+                    START<br>
+                    ↓<br>
+                    Receive request<br>
+                    ↓<br>
+                    IF request is valid<br>
+                    &nbsp;&nbsp;↓ YES<br>
+                    &nbsp;&nbsp;Extract code and type<br>
+                    &nbsp;&nbsp;↓<br>
+                    &nbsp;&nbsp;IF code format is valid<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;↓ YES<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;Lookup code in database<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;IF code exists<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓ YES<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TRY<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│ Call LLM validation<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│ Calculate confidence<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│ Generate report<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CATCH Exception<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│ Log error<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│ Return error response<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END TRY<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;↓ NO (code not found)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;Return "Code not found"<br>
+                    &nbsp;&nbsp;↓ NO (invalid format)<br>
+                    &nbsp;&nbsp;Return "Invalid format"<br>
+                    ↓ NO (invalid request)<br>
+                    Return 400 Bad Request<br>
+                    ↓<br>
+                    Log metrics<br>
+                    ↓<br>
+                    END
+                </div>
+            </div>
+
+            <div class="chapter-section">
+                <h3>Control Structures in Medical System</h3>
+                <div class="relationship-grid">
+                    <div class="relationship-card">
+                        <h4>Sequential</h4>
+                        <p>Log request → Validate → Process → Return</p>
+                    </div>
+                    <div class="relationship-card">
+                        <h4>Conditional</h4>
+                        <p>If confidence > threshold, approve; else flag</p>
+                    </div>
+                    <div class="relationship-card">
+                        <h4>Iterative</h4>
+                        <p>Loop through validation rules</p>
+                    </div>
+                    <div class="relationship-card">
+                        <h4>Exception</h4>
+                        <p>Try validation, catch errors, log failures</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chapter-section">
+                <h3>Usage in Development</h3>
+                <p>Helps programmers understand the procedural logic and execution order of operations:</p>
+                <ul>
+                    <li>Algorithm design and verification</li>
+                    <li>Code review and documentation</li>
+                    <li>Debugging complex logic</li>
+                    <li>Performance optimization (identify bottlenecks)</li>
+                    <li>Security analysis (check all execution paths)</li>
+                </ul>
+            </div>
+
+            <div class="chapter-section">
+                <h3>Code Example: Validation Function</h3>
+                <div class="code-example">
+def validate_medical_code(code, code_type):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;# Sequential execution<br>
+&nbsp;&nbsp;&nbsp;&nbsp;logger.info(f"Validating {code_type} code: {code}")<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;# Conditional branch<br>
+&nbsp;&nbsp;&nbsp;&nbsp;if not is_valid_format(code, code_type):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return {"error": "Invalid format"}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;# Exception handling<br>
+&nbsp;&nbsp;&nbsp;&nbsp;try:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Loop iteration<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for rule in validation_rules:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if not rule.check(code):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return {"error": rule.message}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result = llm_engine.analyze(code)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return result<br>
+&nbsp;&nbsp;&nbsp;&nbsp;except Exception as e:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;logger.error(f"Validation failed: {e}")<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return {"error": "Internal error"}
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <strong>💡 Best Practice:</strong> Always consider all possible execution paths, including error conditions. CFDs help ensure you haven't missed any edge cases or exception scenarios.
+            </div>
+        </div>
+
+        <!-- Summary & Conclusion -->
+        <div class="chapter">
+            <div class="chapter-header">
+                <div class="chapter-icon">📖</div>
+                <div class="chapter-title">
+                    <h2>Summary & Best Practices</h2>
+                </div>
+            </div>
+
+            <div class="chapter-section">
+                <h3>When to Use Each Diagram</h3>
+                <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+                    <thead>
+                        <tr style="background: var(--secondary-color); color: white;">
+                            <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Diagram Type</th>
+                            <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Project Phase</th>
+                            <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Primary Audience</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 12px; border: 1px solid #ddd;">Use Case</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">Requirements</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">Stakeholders, Business Analysts</td>
+                        </tr>
+                        <tr style="background: #f8f9fa;">
+                            <td style="padding: 12px; border: 1px solid #ddd;">Class</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">Design</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">Developers, Architects</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px; border: 1px solid #ddd;">Sequence</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">Design & Implementation</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">Developers</td>
+                        </tr>
+                        <tr style="background: #f8f9fa;">
+                            <td style="padding: 12px; border: 1px solid #ddd;">Activity</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">Analysis & Design</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">Business Analysts, Developers</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px; border: 1px solid #ddd;">State Chart</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">Design</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">Developers</td>
+                        </tr>
+                        <tr style="background: #f8f9fa;">
+                            <td style="padding: 12px; border: 1px solid #ddd;">Object</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">Testing & Debugging</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">Developers, QA</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px; border: 1px solid #ddd;">Data Flow</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">Analysis</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">System Analysts, Data Architects</td>
+                        </tr>
+                        <tr style="background: #f8f9fa;">
+                            <td style="padding: 12px; border: 1px solid #ddd;">Control Flow</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">Implementation</td>
+                            <td style="padding: 12px; border: 1px solid #ddd;">Developers</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="chapter-section">
+                <h3>Key Takeaways</h3>
+                <ul>
+                    <li>📊 <strong>Structural diagrams</strong> (Class, Object) show the system's architecture</li>
+                    <li>🎯 <strong>Behavioral diagrams</strong> (Use Case, Sequence, Activity, State) show how the system behaves</li>
+                    <li>🔍 <strong>Procedural diagrams</strong> (DFD, CFD) show data and control flow</li>
+                    <li>🎨 Use the right diagram for the right purpose - don't over-document</li>
+                    <li>🤝 Diagrams facilitate communication between technical and non-technical stakeholders</li>
+                    <li>♻️ Keep diagrams updated as the system evolves</li>
+                    <li>🎯 Start with high-level diagrams, then drill down as needed</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <strong>💡 Final Wisdom:</strong> The best diagram is the one that effectively communicates your intent to your audience. Don't create diagrams just for the sake of documentation—create them to solve communication problems and design challenges.
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>📚 UML Diagrams Handbook</strong></p>
+            <p>Medical LLM Review System Documentation</p>
+            <p style="margin-top: 15px; font-size: 0.9em; opacity: 0.8;">
+                Created with ❤️ for better system design and documentation
+            </p>
+            <p style="margin-top: 10px; font-size: 0.85em; opacity: 0.7;">
+                © 2025 | All diagrams serve as educational and reference material
+            </p>
+        </div>
+
+        <!-- Back to Top Button -->
+        <a href="#top" class="back-to-top">↑</a>
+    </div>
+
+    <script>
+        // Smooth scrolling for all internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Show/hide back to top button based on scroll position
+        const backToTopButton = document.querySelector('.back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.style.opacity = '1';
+                backToTopButton.style.pointerEvents = 'auto';
+            } else {
+                backToTopButton.style.opacity = '0';
+                backToTopButton.style.pointerEvents = 'none';
+            }
+        });
+
+        // Add reading progress indicator
+        const progressBar = document.createElement('div');
+        progressBar.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            z-index: 9999;
+            transition: width 0.1s ease;
+        `;
+        document.body.appendChild(progressBar);
+
+        window.addEventListener('scroll', () => {
+            const windowHeight = window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight - windowHeight;
+            const scrolled = (window.pageYOffset / documentHeight) * 100;
+            progressBar.style.width = scrolled + '%';
+        });
+
+        // Add chapter number highlighting on scroll
+        const chapters = document.querySelectorAll('.chapter');
+        const tocLinks = document.querySelectorAll('.toc-list a');
+
+        function highlightTOC() {
+            let currentChapter = '';
+            
+            chapters.forEach(chapter => {
+                const rect = chapter.getBoundingClientRect();
+                if (rect.top <= 150 && rect.bottom >= 150) {
+                    currentChapter = chapter.id;
+                }
+            });
+
+            tocLinks.forEach(link => {
+                if (link.getAttribute('href') === '#' + currentChapter) {
+                    link.style.fontWeight = 'bold';
+                    link.style.color = '#e74c3c';
+                } else {
+                    link.style.fontWeight = '500';
+                    link.style.color = '#3498db';
+                }
+            });
+        }
+
+        window.addEventListener('scroll', highlightTOC);
+    </script>
+</body>
+</html>
