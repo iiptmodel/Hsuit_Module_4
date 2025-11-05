@@ -300,24 +300,5 @@ MIT License - see LICENSE file for details
 - Hugging Face for the transformers library
 - The open-source community
 
-## 📞 Support
-
-For issues, questions, or contributions:
-- Create an issue on GitHub
-- Email: support@example.com
-- Documentation: https://docs.example.com
-
-## 🗺️ Roadmap
-
-- [ ] REST API endpoint
-- [ ] Web interface
-- [ ] Batch processing mode
-- [ ] Integration with EHR systems
-- [ ] Multi-language support
-- [ ] Fine-tuning capabilities
-- [ ] Advanced analytics dashboard
-
----
-
 **Note**: This is a demonstration project. Ensure compliance with HIPAA and other 
 healthcare regulations when deploying in production environments.
