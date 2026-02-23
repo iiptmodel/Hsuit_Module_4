@@ -93,7 +93,11 @@ def health():
     if chat is None:
         return jsonify({"status": "initializing"}), 503
     
-    return jsonify(chat.health_check()), 200
+    health_data = chat.health_check()
+    return jsonify({
+        "status": health_data.get("status", "healthy"),
+        "details": health_data
+    }), 200
 
 
 @app.route('/', methods=['GET'])

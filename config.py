@@ -5,23 +5,22 @@ from typing import Optional
 from dataclasses import dataclass, field
 from pathlib import Path
 import json
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 
 @dataclass
 class ModelConfig:
     """Model configuration settings."""
     
-    name: str = "microsoft/MediPhi-MedCode"
-    max_input_length: int = 2048
-    max_new_tokens: int = 512
-    temperature: float = 0.7
+    name: str = "gpt-4o"
+    max_input_length: int = 4096
+    max_new_tokens: int = 1024
+    temperature: float = 0.5
     top_p: float = 0.9
-    repetition_penalty: float = 1.1
-    
-    # Quantization settings
-    load_in_4bit: bool = True
-    bnb_4bit_use_double_quant: bool = True
-    bnb_4bit_quant_type: str = "nf4"
+    repetition_penalty: float = 1.0
     
     def __post_init__(self):
         """Validate configuration after initialization."""
@@ -72,6 +71,7 @@ class AppConfig:
     
     # Environment
     environment: str = "production"
+    openai_api_key: Optional[str] = None
     cache_dir: Optional[str] = None
     
     @classmethod
@@ -80,9 +80,12 @@ class AppConfig:
         config = cls()
         
         # Model config
-        config.model.name = os.getenv("MEDIPHI_MODEL_NAME", config.model.name)
-        config.model.temperature = float(os.getenv("MEDIPHI_TEMPERATURE", config.model.temperature))
-        config.model.max_new_tokens = int(os.getenv("MEDIPHI_MAX_TOKENS", config.model.max_new_tokens))
+        config.model.name = os.getenv("OPENAI_MODEL_NAME", config.model.name)
+        config.model.temperature = float(os.getenv("MODEL_TEMPERATURE", config.model.temperature))
+        config.model.max_new_tokens = int(os.getenv("MODEL_MAX_TOKENS", config.model.max_new_tokens))
+        
+        # OpenAI API Key
+        config.openai_api_key = os.getenv("OPENAI_API_KEY")
         
         # Security config
         config.security.max_input_length = int(os.getenv("MEDIPHI_MAX_INPUT_LENGTH", config.security.max_input_length))

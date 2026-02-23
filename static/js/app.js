@@ -172,9 +172,20 @@ class MediPhiUI {
             message += `Status: ${data.status}\n`;
 
             if (data.details) {
-                message += `Model: ${data.details.model_loaded ? 'Loaded' : 'Not Loaded'}\n`;
-                message += `Memory: ${data.details.memory_usage || 'N/A'}\n`;
+                message += `Model: ${data.details.model_loaded ? 'OpenAI (Cloud)' : 'Disconnected'}\n`;
                 message += `Uptime: ${data.details.uptime || 'N/A'}\n`;
+                
+                if (data.details.icd_version) {
+                    message += `\n**Medical Standards:**\n`;
+                    message += `• ${data.details.icd_version}\n`;
+                    message += `• ${data.details.cpt_version}\n`;
+                }
+                
+                if (data.details.phi_protection_enabled) {
+                    message += `\n**Security:**\n`;
+                    message += `• PHI Protection: Active\n`;
+                    message += `• Rate Limiting: ${data.details.rate_limiter_active ? 'Active' : 'Inactive'}\n`;
+                }
             }
 
             this.addBotMessage(message);
